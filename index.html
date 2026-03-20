@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cordially Flix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{bebas:["Bebas Neue","sans-serif"],inter:["Inter","Helvetica Neue","Arial","sans-serif"]},colors:{netflix:{red:"#E50914","red-hover":"#f40612",black:"#141414",dark:"#181818",card:"#2f2f2f",match:"#46d369"}}}}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#141414;color:white;font-family:Inter,sans-serif}
+.hide-scrollbar::-webkit-scrollbar{display:none}.hide-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.2);border-radius:3px}
+@keyframes sk{0%,100%{opacity:.3}50%{opacity:.6}}.skeleton-pulse{animation:sk 1.5s ease-in-out infinite}
+.card-responsive{width:calc((100% - .5rem)/2);min-width:140px}
+@media(min-width:480px){.card-responsive{width:calc((100% - 1rem)/3)}}
+@media(min-width:768px){.card-responsive{width:calc((100% - 1.5rem)/4)}}
+@media(min-width:1024px){.card-responsive{width:calc((100% - 2rem)/5)}}
+@media(min-width:1280px){.card-responsive{width:calc((100% - 2.5rem)/6)}}
+@keyframes modalIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+const EMBEDDED_DATA = `{"destaque":{"id":1,"titulo":"Falcão - O Campeão dos Campeões","descricao":"Lincoln Falcão é um caminhoneiro que tenta reconstruir sua vida após a morte da esposa. Ele busca se reaproximar do filho de 12 anos, Michael, de quem se afastou anos atrás. O garoto não dá muita atenção ao pai, até que Falcão se inscreve em um campeonato nacional de queda de braço, realizado em Las Vegas, e o leva junto na estrada. Mas, o rico e insensível avô do garoto manda seus capangas para acabar com o relacionamento do pai e do filho e exige que o menino seja levado de volta.","capa_banner":"https://soumaispop.com.br/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-17-at-11.58.45.jpeg","capa_card":"https://soumaispop.com.br/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-17-at-11.58.45.jpeg","video":"https://drive.google.com/file/d/17mmnxo-QzgZZ0CaIvQsn0QJkk4DM6JM_/view?pli=1","ano":2024,"duracao":"1h 33min","classificacao":"14+","generos":["Ação","Infantíl"],"tipo":"filme"},"categorias":[{"nome":"Em Alta Agora","filmes":[{"id":2,"titulo":"Sombras do Passado","descricao":"Um thriller psicológico intenso que vai te deixar sem fôlego do início ao fim.","capa_card":"https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg","video":"","ano":2023,"duracao":"1h 58min","classificacao":"14+","generos":["Thriller","Suspense"],"tipo":"filme"},{"id":3,"titulo":"Luz do Norte","descricao":"Uma história de amor e sobrevivência no Ártico congelante.","capa_card":"https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7INGKK6comjl.jpg","video":"","ano":2024,"duracao":"1h 45min","classificacao":"12+","generos":["Drama","Romance"],"tipo":"filme"},{"id":4,"titulo":"Código Vermelho","descricao":"Quando um vírus digital ameaça destruir a internet global, uma equipe de hackers precisa salvar o mundo.","capa_card":"https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDhRDpZFHSPjCNq.jpg","video":"","ano":2024,"duracao":"2h 05min","classificacao":"16+","generos":["Ação","Ficção Científica"],"tipo":"filme"},{"id":5,"titulo":"O Último Refúgio","descricao":"Em um mundo pós-apocalíptico, os últimos sobreviventes buscam esperança.","capa_card":"https://image.tmdb.org/t/p/w500/rktDFPbfHfUbArZ6OOOKsXcv0Bm.jpg","video":"","ano":2023,"duracao":"1h 52min","classificacao":"16+","generos":["Drama","Ficção Científica"],"tipo":"filme"},{"id":6,"titulo":"Noite Eterna","descricao":"Uma cidade mergulhada na escuridão perpétua esconde segredos terríveis.","capa_card":"https://image.tmdb.org/t/p/w500/z1p34vh7dEOnLDV4jC1kicTSR2U.jpg","video":"","ano":2024,"duracao":"1h 38min","classificacao":"18+","generos":["Terror","Suspense"],"tipo":"filme"},{"id":7,"titulo":"Horizontes Perdidos","descricao":"Uma expedição científica descobre uma civilização perdida no fundo do oceano.","capa_card":"https://image.tmdb.org/t/p/w500/4m1Au3YkjqsxF8iwQy0fPYSxDXf.jpg","video":"","ano":2024,"duracao":"2h 20min","classificacao":"12+","generos":["Aventura","Ficção Científica"],"tipo":"filme"}]},{"nome":"Séries Populares","filmes":[{"id":8,"titulo":"A Conspiração","descricao":"Uma série que revela os segredos mais obscuros do poder político.","capa_card":"https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg","video":"","ano":2024,"duracao":"8 Episódios","classificacao":"16+","generos":["Drama","Suspense"],"tipo":"serie"},{"id":9,"titulo":"Destino Cruzado","descricao":"Duas famílias cujos destinos estão entrelaçados há gerações.","capa_card":"https://image.tmdb.org/t/p/w500/9PFonBhy4cQy7Jz20NpMygczOkv.jpg","video":"","ano":2023,"duracao":"10 Episódios","classificacao":"14+","generos":["Drama"],"tipo":"serie"},{"id":10,"titulo":"Cyber Wars","descricao":"No futuro, a guerra é travada no mundo virtual.","capa_card":"https://image.tmdb.org/t/p/w500/rSPw7tgCH9c6NqICZef4kZjFOQ5.jpg","video":"","ano":2024,"duracao":"12 Episódios","classificacao":"16+","generos":["Ficção Científica","Ação"],"tipo":"serie"},{"id":11,"titulo":"Vozes do Silêncio","descricao":"Uma detetive surda resolve crimes que ninguém mais consegue.","capa_card":"https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg","video":"","ano":2024,"duracao":"6 Episódios","classificacao":"14+","generos":["Crime","Drama"],"tipo":"serie"},{"id":12,"titulo":"Reinos Esquecidos","descricao":"Uma saga épica de fantasia medieval com dragões e magia.","capa_card":"https://image.tmdb.org/t/p/w500/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg","video":"","ano":2023,"duracao":"10 Episódios","classificacao":"16+","generos":["Fantasia","Aventura"],"tipo":"serie"},{"id":13,"titulo":"Mentiras Perfeitas","descricao":"Cada episódio revela uma nova camada de engano.","capa_card":"https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg","video":"","ano":2024,"duracao":"8 Episódios","classificacao":"14+","generos":["Thriller","Drama"],"tipo":"serie"}]},{"nome":"Animes","filmes":[{"id":14,"titulo":"Espírito de Luta","descricao":"Um jovem guerreiro busca vingança e redenção em um mundo de artes marciais.","capa_card":"https://image.tmdb.org/t/p/w500/hTP1DtLGFamjfu8WyGBBfb0GX7F.jpg","video":"","ano":2024,"duracao":"24 Episódios","classificacao":"14+","generos":["Ação","Aventura"],"tipo":"anime"},{"id":15,"titulo":"Alma de Aço","descricao":"Em um futuro distante, humanos e máquinas lutam lado a lado.","capa_card":"https://image.tmdb.org/t/p/w500/nJUHX3XL1jMkk8honUZnUmudFb9.jpg","video":"","ano":2023,"duracao":"12 Episódios","classificacao":"16+","generos":["Ficção Científica","Ação"],"tipo":"anime"},{"id":16,"titulo":"Sakura no Kaze","descricao":"Uma história de amor que transcende o tempo no Japão feudal.","capa_card":"https://image.tmdb.org/t/p/w500/6FfCtHuJJSHJaqdT0gnqSgGdx5a.jpg","video":"","ano":2024,"duracao":"13 Episódios","classificacao":"12+","generos":["Romance","Fantasia"],"tipo":"anime"},{"id":17,"titulo":"Dragão Celestial","descricao":"Um épico de fantasia com batalhas espetaculares e poderes sobrenaturais.","capa_card":"https://image.tmdb.org/t/p/w500/cdqLnri3NEGcmfnqwk2TSIYrSMq.jpg","video":"","ano":2024,"duracao":"26 Episódios","classificacao":"14+","generos":["Ação","Fantasia"],"tipo":"anime"},{"id":18,"titulo":"Nexus Online","descricao":"Presos em um jogo virtual, jogadores lutam para sobreviver e encontrar a saída.","capa_card":"https://image.tmdb.org/t/p/w500/ctMserH8g2SeOAnCw5gFjdQF8mo.jpg","video":"","ano":2023,"duracao":"24 Episódios","classificacao":"12+","generos":["Ficção Científica","Aventura"],"tipo":"anime"},{"id":19,"titulo":"Sombras de Tóquio","descricao":"Na Tóquio noturna, um detetive sobrenatural caça demônios.","capa_card":"https://image.tmdb.org/t/p/w500/cSYLX73WSkxCgvpN3MtRkYR2Eo.jpg","video":"","ano":2024,"duracao":"12 Episódios","classificacao":"16+","generos":["Ação","Sobrenatural"],"tipo":"anime"}]},{"nome":"Ação e Aventura","filmes":[{"id":20,"titulo":"Fúria Implacável","descricao":"Um ex-agente secreto é forçado a voltar à ação para salvar sua família.","capa_card":"https://image.tmdb.org/t/p/w500/5gzzkR7y3qqY8hKAOSfJZlMIda3.jpg","video":"","ano":2024,"duracao":"2h 01min","classificacao":"16+","generos":["Ação"],"tipo":"filme"},{"id":21,"titulo":"Corrida Mortal","descricao":"Pilotos competem em corridas ilegais onde a velocidade é tudo.","capa_card":"https://image.tmdb.org/t/p/w500/aKuFiU82s5ISJpGZp7YkIr3kCUd.jpg","video":"","ano":2023,"duracao":"1h 50min","classificacao":"14+","generos":["Ação","Aventura"],"tipo":"filme"},{"id":22,"titulo":"Operação Tempestade","descricao":"Uma missão impossível em território inimigo durante uma tempestade.","capa_card":"https://image.tmdb.org/t/p/w500/vDJ2lJTqWYr18Gmc0OaWsqFOPGf.jpg","video":"","ano":2024,"duracao":"2h 15min","classificacao":"16+","generos":["Ação","Guerra"],"tipo":"filme"},{"id":23,"titulo":"Caçadores de Relíquias","descricao":"Uma equipe de arqueólogos aventureiros busca artefatos lendários.","capa_card":"https://image.tmdb.org/t/p/w500/kDp1vUBnMpe8ak4rjgl3cLELqjU.jpg","video":"","ano":2024,"duracao":"1h 55min","classificacao":"12+","generos":["Aventura","Ação"],"tipo":"filme"},{"id":24,"titulo":"Força Bruta","descricao":"Lutadores de elite competem em um torneio clandestino mortal.","capa_card":"https://image.tmdb.org/t/p/w500/bdeGzxyaDVehGFXUIV5qUzd3Y0K.jpg","video":"","ano":2023,"duracao":"1h 48min","classificacao":"18+","generos":["Ação"],"tipo":"filme"},{"id":25,"titulo":"Selva de Pedra","descricao":"Sobrevivência urbana em uma metrópole tomada pelo caos.","capa_card":"https://image.tmdb.org/t/p/w500/gPbM0MK8CP8A174rmUwGsADNYKD.jpg","video":"","ano":2024,"duracao":"2h 10min","classificacao":"16+","generos":["Ação","Thriller"],"tipo":"filme"}]},{"nome":"Documentários","filmes":[{"id":26,"titulo":"Planeta Vivo","descricao":"Uma jornada visual deslumbrante pela vida selvagem do nosso planeta.","capa_card":"https://image.tmdb.org/t/p/w500/z8TvnEVRenMSTemxYZwLGqFofgF.jpg","video":"","ano":2024,"duracao":"1h 40min","classificacao":"L","generos":["Documentário","Natureza"],"tipo":"filme"},{"id":27,"titulo":"Dentro da Mente","descricao":"Explorando os mistérios do cérebro humano com tecnologia de ponta.","capa_card":"https://image.tmdb.org/t/p/w500/jrgifaYeUtTnaH7NF5Drkgjg2MB.jpg","video":"","ano":2023,"duracao":"1h 35min","classificacao":"L","generos":["Documentário","Ciência"],"tipo":"filme"},{"id":28,"titulo":"Oceanos Profundos","descricao":"Mergulhe nas profundezas inexploradas dos oceanos.","capa_card":"https://image.tmdb.org/t/p/w500/ym1dxyOk4jFcSl4Q2zmRrA5BEEN.jpg","video":"","ano":2024,"duracao":"1h 30min","classificacao":"L","generos":["Documentário","Natureza"],"tipo":"filme"},{"id":29,"titulo":"Cidades do Futuro","descricao":"Como a tecnologia está transformando as cidades ao redor do mundo.","capa_card":"https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg","video":"","ano":2024,"duracao":"1h 45min","classificacao":"L","generos":["Documentário","Tecnologia"],"tipo":"filme"},{"id":30,"titulo":"Raízes da Humanidade","descricao":"Uma viagem pela história das civilizações antigas.","capa_card":"https://image.tmdb.org/t/p/w500/5VTN0pR8gcqV3EPUHHfMGnJYN9L.jpg","video":"","ano":2023,"duracao":"2h 00min","classificacao":"L","generos":["Documentário","História"],"tipo":"filme"}]}]}`;
+const JSON_URL = "https://raw.githubusercontent.com/scriptbeyondthe-beep/Filmes/refs/heads/main/filmes.json";
+
+const { useState, useEffect, useRef, useCallback, useMemo } = React;
+
+// ── ICONS ──
+const Ico = ({s=20,c='',ch}) => React.createElement('svg',{width:s,height:s,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round',className:c},ch);
+const IcoX = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>;
+const IcoSearch = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>;
+const IcoMenu = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></svg>;
+const IcoPlay = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor" className={c}><polygon points="5,3 19,12 5,21"/></svg>;
+const IcoPause = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor" className={c}><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>;
+const IcoInfo = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>;
+const IcoPlus = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>;
+const IcoCheck = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}><polyline points="20,6 9,17 4,12"/></svg>;
+const IcoThumbUp = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z"/></svg>;
+const IcoThumbDown = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22h0a3.13 3.13 0 0 1-3-3.88Z"/></svg>;
+const IcoChevDown = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}><polyline points="6,9 12,15 18,9"/></svg>;
+const IcoChevLeft = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}><polyline points="15,18 9,12 15,6"/></svg>;
+const IcoChevRight = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}><polyline points="9,18 15,12 9,6"/></svg>;
+const IcoVolume = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}><polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>;
+const IcoVolX = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}><polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>;
+const IcoMaximize = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>;
+const IcoMinimize = ({s=20,c=''}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>;
+
+// ── HOOKS ──
+function useMyList() {
+  const KEY = 'cordially-flix-mylist';
+  const [myList, setMyList] = useState(() => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } });
+  useEffect(() => { localStorage.setItem(KEY, JSON.stringify(myList)); }, [myList]);
+  const toggleMyList = useCallback((id) => { setMyList(p => p.includes(id) ? p.filter(i => i !== id) : [...p, id]); }, []);
+  const isInMyList = useCallback((id) => myList.includes(id), [myList]);
+  return { myList, toggleMyList, isInMyList };
+}
+
+function useHistory() {
+  const KEY = 'cordially_history';
+  const [history, setHistory] = useState(() => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } });
+  useEffect(() => { localStorage.setItem(KEY, JSON.stringify(history)); }, [history]);
+  const addToHistory = useCallback((id) => {
+    setHistory(p => { const f = p.filter(x => x !== String(id)); return [String(id), ...f].slice(0, 12); });
+  }, []);
+  return { history, addToHistory };
+}
+
+function useWatchCount() {
+  const KEY = 'cordially_watch_counts';
+  const [watchCounts, setWatchCounts] = useState(() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } });
+  const incrementWatch = useCallback((movieId) => {
+    setWatchCounts(p => { const id = String(movieId); const u = {...p, [id]: (p[id]||0)+1}; localStorage.setItem(KEY, JSON.stringify(u)); return u; });
+  }, []);
+  return { watchCounts, incrementWatch };
+}
+
+function useFlixData() {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    const fallback = JSON.parse(EMBEDDED_DATA);
+    fetch(JSON_URL + '?t=' + Date.now(), { cache: 'no-cache' })
+      .then(r => r.ok ? r.json() : null)
+      .then(json => setData(json || fallback))
+      .catch(() => setData(fallback))
+      .finally(() => setLoading(false));
+  }, []);
+  return { data, loading };
+}
+
+// ── TOAST ──
+function Toast({ message, isVisible, onDismiss }) {
+  useEffect(() => { if (isVisible) { const t = setTimeout(onDismiss, 3000); return () => clearTimeout(t); } }, [isVisible]);
+  if (!isVisible) return null;
+  return (
+    <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[200] bg-netflix-card text-white px-6 py-3 rounded-md shadow-lg font-inter text-sm">
+      {message}
+    </div>
+  );
+}
+
+// ── SKELETON ──
+function SkeletonLoader() {
+  return (
+    <div className="min-h-screen bg-netflix-black">
+      <div className="w-full skeleton-pulse bg-netflix-card" style={{height:'85vh',minHeight:'500px'}}/>
+      {[1,2,3].map(r => (
+        <div key={r} className="mb-10 px-[4%]">
+          <div className="h-6 w-40 bg-netflix-card skeleton-pulse rounded mb-3"/>
+          <div className="flex gap-2">
+            {[1,2,3,4,5,6].map(i => <div key={i} className="flex-shrink-0 aspect-video rounded bg-netflix-card skeleton-pulse card-responsive"/>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ── VIDEO PLAYER ──
+function VideoPlayer({ movie, onClose }) {
+  const videoRef = useRef(null);
+  const containerRef = useRef(null);
+  const [playing, setPlaying] = useState(true);
+  const [muted, setMuted] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [showControls, setShowControls] = useState(true);
+  const [isFS, setIsFS] = useState(false);
+  const hideRef = useRef(null);
+
+  const isDrive = movie.video && movie.video.includes('drive.google.com');
+  const getDriveUrl = (url) => {
+    if (!url) return '';
+    if (url.includes('/d/')) { const id = url.split('/d/')[1].split('/')[0].split('?')[0]; return 'https://drive.google.com/file/d/' + id + '/preview'; }
+    if (url.includes('id=')) { const id = url.split('id=')[1].split('&')[0]; return 'https://drive.google.com/file/d/' + id + '/preview'; }
+    return url;
+  };
+  const resetTimer = useCallback(() => {
+    setShowControls(true);
+    clearTimeout(hideRef.current);
+    if (!isDrive) hideRef.current = setTimeout(() => setShowControls(false), 4000);
+  }, [isDrive]);
+
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    resetTimer();
+    const onKey = (e) => {
+      resetTimer();
+      if (e.key === 'Escape') onClose();
+      if (e.key === ' ' && !isDrive) { e.preventDefault(); togglePlay(); }
+      if (e.key === 'ArrowRight' && videoRef.current) videoRef.current.currentTime += 10;
+      if (e.key === 'ArrowLeft' && videoRef.current) videoRef.current.currentTime -= 10;
+      if (e.key === 'f' || e.key === 'F') toggleFS();
+      if ((e.key === 'm' || e.key === 'M') && !isDrive) setMuted(p => !p);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKey); clearTimeout(hideRef.current); };
+  }, [isDrive]);
+
+  useEffect(() => { if (videoRef.current) videoRef.current.muted = muted; }, [muted]);
+
+  const togglePlay = () => {
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) { videoRef.current.play(); setPlaying(true); }
+    else { videoRef.current.pause(); setPlaying(false); }
+  };
+  const toggleFS = () => {
+    if (!containerRef.current) return;
+    if (!document.fullscreenElement) containerRef.current.requestFullscreen().then(() => setIsFS(true)).catch(() => {});
+    else document.exitFullscreen().then(() => setIsFS(false)).catch(() => {});
+  };
+  const fmtTime = (t) => { const m = Math.floor(t/60); const s = Math.floor(t%60); return m + ':' + (s < 10 ? '0' : '') + s; };
+  const handleProg = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    if (videoRef.current) videoRef.current.currentTime = ((e.clientX - r.left) / r.width) * videoRef.current.duration;
+  };
+
+  return (
+    <div ref={containerRef} className="fixed inset-0 z-[100] bg-black flex items-center justify-center"
+      onMouseMove={resetTimer} style={{cursor: showControls || isDrive ? 'default' : 'none'}}>
+      {isDrive ? (
+        <>
+          <iframe src={getDriveUrl(movie.video)} className="w-full h-full border-0" allow="autoplay; encrypted-media; fullscreen" allowFullScreen title={movie.titulo}/>
+          <button onClick={onClose} className="absolute top-4 right-4 z-20 w-12 h-12 rounded-full bg-black/70 flex items-center justify-center hover:bg-black/90 border border-white/20">
+            <IcoX s={24} c="text-white"/>
+          </button>
+          <div className="absolute top-4 left-4 z-20 bg-black/60 px-3 py-1.5 rounded">
+            <span className="text-white text-sm font-semibold">{movie.titulo}</span>
+          </div>
+        </>
+      ) : (
+        <>
+          <video ref={videoRef} src={movie.video} autoPlay className="w-full h-full object-contain"
+            onTimeUpdate={() => { const v = videoRef.current; if(!v) return; setCurrentTime(v.currentTime); setProgress((v.currentTime/v.duration)*100||0); }}
+            onLoadedMetadata={() => setDuration(videoRef.current ? videoRef.current.duration : 0)}
+            onClick={togglePlay}/>
+          {showControls && (
+            <div className="absolute inset-0 pointer-events-none">
+              <div className="absolute top-0 left-0 right-0 p-4 md:p-6 flex items-center justify-between pointer-events-auto" style={{background:'linear-gradient(to bottom,rgba(0,0,0,.7),transparent)'}}>
+                <h3 className="text-white font-semibold text-lg">{movie.titulo}</h3>
+                <button onClick={onClose} className="w-12 h-12 rounded-full bg-black/50 flex items-center justify-center hover:bg-black/80">
+                  <IcoX s={24} c="text-white"/>
+                </button>
+              </div>
+              <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6 pointer-events-auto" style={{background:'linear-gradient(to top,rgba(0,0,0,.8),transparent)'}}>
+                <div className="w-full h-1.5 bg-white/20 rounded-full mb-4 cursor-pointer" onClick={handleProg}>
+                  <div className="h-full bg-red-600 rounded-full" style={{width:progress+'%'}}/>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-5">
+                    <button onClick={togglePlay}>{playing ? <IcoPause s={32} c="text-white"/> : <IcoPlay s={32} c="text-white"/>}</button>
+                    <button onClick={() => setMuted(!muted)}>{muted ? <IcoVolX s={28} c="text-white"/> : <IcoVolume s={28} c="text-white"/>}</button>
+                    <span className="text-white/70 text-sm">{fmtTime(currentTime)} / {fmtTime(duration)}</span>
+                  </div>
+                  <button onClick={toggleFS}>{isFS ? <IcoMinimize s={28} c="text-white"/> : <IcoMaximize s={28} c="text-white"/>}</button>
+                </div>
+              </div>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+// ── MOVIE MODAL ──
+function MovieModal({ movie, isOpen, onClose, onPlay, isInMyList, onToggleMyList }) {
+  useEffect(() => { document.body.style.overflow = isOpen ? 'hidden' : ''; return () => { document.body.style.overflow = ''; }; }, [isOpen]);
+  if (!isOpen || !movie) return null;
+  return (
+    <>
+      <div className="fixed inset-0 bg-black/70 z-50" onClick={onClose}/>
+      <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto pt-8 pb-8 px-4" onClick={onClose}>
+        <div className="relative w-full max-w-[850px] bg-netflix-dark rounded-md overflow-hidden shadow-2xl" style={{animation:'modalIn .3s ease'}} onClick={e => e.stopPropagation()}>
+          <button onClick={onClose} className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-netflix-dark flex items-center justify-center hover:bg-netflix-card">
+            <IcoX s={20} c="text-white"/>
+          </button>
+          <div className="relative aspect-video w-full">
+            <img src={movie.capa_banner || movie.capa_card} alt={movie.titulo} className="w-full h-full object-cover" onError={e => e.target.style.display='none'}/>
+            <div className="absolute inset-0" style={{background:'linear-gradient(to top,#181818 0%,rgba(24,24,24,.6) 25%,transparent 50%)'}}/>
+            <div className="absolute bottom-0 left-0 p-6 md:p-8">
+              <h2 className="font-bebas text-3xl md:text-4xl text-white mb-4 tracking-wide">{movie.titulo}</h2>
+              <div className="flex items-center gap-3">
+                <button onClick={() => onPlay(movie)} className="flex items-center gap-2 bg-white text-black font-bold px-6 py-2.5 rounded text-sm hover:bg-white/80 font-inter">
+                  <IcoPlay s={20} c="text-black"/> Assistir
+                </button>
+                <button onClick={() => onToggleMyList(movie.id)} className="w-10 h-10 rounded-full border-2 border-white/40 flex items-center justify-center hover:border-white">
+                  {isInMyList ? <IcoCheck s={20} c="text-white"/> : <IcoPlus s={20} c="text-white"/>}
+                </button>
+                <button className="w-10 h-10 rounded-full border-2 border-white/40 flex items-center justify-center hover:border-white">
+                  <IcoThumbUp s={16} c="text-white"/>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div className="p-6 md:p-8">
+            <div className="flex flex-col md:flex-row gap-6">
+              <div className="flex-1">
+                <div className="flex items-center gap-3 mb-4 text-sm font-inter">
+                  <span className="text-netflix-match font-bold">97% relevante</span>
+                  <span className="text-white/70">{movie.ano}</span>
+                  <span className="border border-white/40 px-1.5 py-0.5 text-white/60 text-xs">{movie.classificacao}</span>
+                  <span className="text-white/70">{movie.duracao}</span>
+                </div>
+                <p className="text-white/90 text-sm md:text-base leading-relaxed font-inter">{movie.descricao}</p>
+              </div>
+              <div className="md:w-56 space-y-3 text-sm font-inter">
+                <div><span className="text-white/50">Gêneros: </span><span className="text-white/90">{movie.generos && movie.generos.join(', ')}</span></div>
+                <div><span className="text-white/50">Classificação: </span><span className="text-white/90">{movie.classificacao}</span></div>
+                {movie.tipo && <div><span className="text-white/50">Tipo: </span><span className="text-white/90 capitalize">{movie.tipo}</span></div>}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ── MOVIE CARD ──
+function MovieCard({ movie, onPlay, onMoreInfo, isInMyList, onToggleMyList, index, totalCards }) {
+  const [hovered, setHovered] = useState(false);
+  const [imgErr, setImgErr] = useState(false);
+  return (
+    <div className="relative flex-shrink-0 group card-responsive" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+      <div className="relative aspect-video rounded overflow-hidden cursor-pointer" style={{transform:hovered?'scale(1.05)':'scale(1)',transition:'transform .3s',zIndex:hovered?20:1}} onClick={() => onMoreInfo(movie)}>
+        {imgErr
+          ? <div className="w-full h-full bg-netflix-card flex items-center justify-center"><span className="text-white/60 text-xs text-center px-2 font-inter">{movie.titulo}</span></div>
+          : <img src={movie.capa_card} alt={movie.titulo} className="w-full h-full object-cover" loading="lazy" onError={() => setImgErr(true)}/>
+        }
+        {hovered && <div className="absolute inset-0 hidden md:flex flex-col justify-end p-3" style={{background:'linear-gradient(to top,rgba(0,0,0,.8),transparent)'}}><p className="text-white font-semibold text-sm truncate font-inter">{movie.titulo}</p></div>}
+      </div>
+      {hovered && (
+        <div className="absolute left-0 right-0 top-full z-30 bg-netflix-dark rounded-b-md shadow-2xl p-3 hidden md:block">
+          <div className="flex items-center gap-2 mb-2">
+            <button onClick={e => { e.stopPropagation(); onPlay(movie); }} className="w-8 h-8 rounded-full bg-white flex items-center justify-center hover:bg-white/80"><IcoPlay s={16} c="text-black"/></button>
+            <button onClick={e => { e.stopPropagation(); onToggleMyList(movie.id); }} className="w-8 h-8 rounded-full border-2 border-white/40 flex items-center justify-center hover:border-white">
+              {isInMyList ? <IcoCheck s={16} c="text-white"/> : <IcoPlus s={16} c="text-white"/>}
+            </button>
+            <button className="w-8 h-8 rounded-full border-2 border-white/40 flex items-center justify-center hover:border-white"><IcoThumbUp s={14} c="text-white"/></button>
+            <button className="w-8 h-8 rounded-full border-2 border-white/40 flex items-center justify-center hover:border-white"><IcoThumbDown s={14} c="text-white"/></button>
+            <div className="flex-1"/>
+            <button onClick={e => { e.stopPropagation(); onMoreInfo(movie); }} className="w-8 h-8 rounded-full border-2 border-white/40 flex items-center justify-center hover:border-white"><IcoChevDown s={16} c="text-white"/></button>
+          </div>
+          <div className="flex items-center gap-2 text-xs mb-1.5 font-inter">
+            <span className="text-netflix-match font-semibold">95% relevante</span>
+            <span className="border border-white/40 px-1 py-0.5 text-white/60 text-[10px]">{movie.classificacao}</span>
+            <span className="text-white/60">{movie.duracao}</span>
+          </div>
+          <div className="flex items-center gap-1 flex-wrap">
+            {movie.generos && movie.generos.map((g,i) => <span key={i} className="text-white/80 text-[11px] font-inter">{i>0&&<span className="text-white/30 mx-1">•</span>}{g}</span>)}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── CAROUSEL ROW ──
+function CarouselRow({ title, movies, onPlay, onMoreInfo, isInMyList, onToggleMyList }) {
+  const scrollRef = useRef(null);
+  const [showLeft, setShowLeft] = useState(false);
+  const [showRight, setShowRight] = useState(true);
+  const [hovering, setHovering] = useState(false);
+  const check = () => { const el = scrollRef.current; if(!el)return; setShowLeft(el.scrollLeft>10); setShowRight(el.scrollLeft<el.scrollWidth-el.clientWidth-10); };
+  useEffect(() => { check(); const el=scrollRef.current; if(el){el.addEventListener('scroll',check,{passive:true}); return()=>el.removeEventListener('scroll',check);} }, [movies]);
+  const scroll = (d) => { const el=scrollRef.current; if(!el)return; el.scrollBy({left:d==='right'?el.clientWidth*.8:-el.clientWidth*.8,behavior:'smooth'}); };
+  if (!movies || movies.length === 0) return null;
+  return (
+    <div className="relative mb-8 md:mb-12" onMouseEnter={() => setHovering(true)} onMouseLeave={() => setHovering(false)}>
+      <h3 className="text-white font-bold text-lg md:text-xl px-[4%] mb-2 font-inter">{title}</h3>
+      <div className="relative">
+        {showLeft && hovering && <button onClick={() => scroll('left')} className="absolute left-0 top-0 bottom-0 z-20 w-12 hidden md:flex items-center justify-center bg-black/50 hover:bg-black/70"><IcoChevLeft s={32} c="text-white"/></button>}
+        {showRight && hovering && <button onClick={() => scroll('right')} className="absolute right-0 top-0 bottom-0 z-20 w-12 hidden md:flex items-center justify-center bg-black/50 hover:bg-black/70"><IcoChevRight s={32} c="text-white"/></button>}
+        <div ref={scrollRef} className="flex gap-2 px-[4%] overflow-x-auto hide-scrollbar pb-16 md:pb-20" style={{scrollBehavior:'smooth'}}>
+          {movies.map((movie,i) => <MovieCard key={movie.id} movie={movie} index={i} totalCards={movies.length} onPlay={onPlay} onMoreInfo={onMoreInfo} isInMyList={isInMyList(movie.id)} onToggleMyList={onToggleMyList}/>)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── HERO BANNER ──
+function HeroBanner({ movie, onPlay, onMoreInfo }) {
+  if (!movie) return null;
+  const bg = movie.capa_banner || movie.capa_card;
+  return (
+    <div className="relative w-full" style={{height:'85vh',minHeight:'500px'}}>
+      <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{backgroundImage:'url('+bg+')'}}/>
+      <div className="absolute inset-0" style={{background:'linear-gradient(to right,rgba(0,0,0,.85) 0%,rgba(0,0,0,.4) 40%,transparent 60%)'}}/>
+      <div className="absolute inset-0" style={{background:'linear-gradient(to top,#141414 0%,rgba(20,20,20,.6) 15%,transparent 40%)'}}/>
+      <div className="absolute bottom-0 left-0 px-[4%] pb-[10%] md:pb-[8%] max-w-2xl">
+        <h2 className="font-bebas text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white mb-3 leading-tight tracking-wide">{movie.titulo}</h2>
+        <div className="flex items-center gap-3 mb-3 text-sm text-white/70 font-inter">
+          <span className="text-netflix-match font-semibold">98% relevante</span>
+          <span>{movie.ano}</span><span>•</span><span>{movie.duracao}</span>
+          <span className="border border-white/40 px-1.5 py-0.5 text-xs">{movie.classificacao}</span>
+        </div>
+        <p className="text-white/90 text-sm md:text-base leading-relaxed mb-5 font-inter" style={{display:'-webkit-box',WebkitLineClamp:3,WebkitBoxOrient:'vertical',overflow:'hidden'}}>{movie.descricao}</p>
+        <div className="flex items-center gap-3">
+          <button onClick={() => onPlay(movie)} className="flex items-center gap-2 bg-white text-black font-bold px-5 md:px-7 py-2.5 rounded hover:bg-white/75 text-sm md:text-base font-inter"><IcoPlay s={20} c="text-black"/> Assistir</button>
+          <button onClick={() => onMoreInfo(movie)} className="flex items-center gap-2 bg-white/30 text-white font-semibold px-5 md:px-7 py-2.5 rounded hover:bg-white/20 text-sm md:text-base font-inter"><IcoInfo s={20} c="text-white"/> Mais Informações</button>
+        </div>
+      </div>
+      <div className="absolute bottom-[12%] right-0 flex items-center bg-black/50 border-l-[3px] border-white pr-4 pl-3 py-1.5">
+        <span className="text-white text-sm font-inter">{movie.classificacao}</span>
+      </div>
+    </div>
+  );
+}
+
+// ── SEARCH RESULTS ──
+function SearchResults({ results, onMovieClick }) {
+  if (!results || results.length === 0) return <div className="px-[4%] pt-24 pb-16"><p className="text-white/50 text-center text-lg font-inter">Nenhum resultado encontrado.</p></div>;
+  return (
+    <div className="px-[4%] pt-24 pb-16">
+      <h2 className="text-white text-xl font-bold mb-6 font-inter">Resultados da busca</h2>
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2">
+        {results.map(movie => (
+          <div key={movie.id} className="cursor-pointer group" onClick={() => onMovieClick(movie)}>
+            <div className="aspect-video rounded overflow-hidden mb-1">
+              <img src={movie.capa_card} alt={movie.titulo} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" onError={e=>{e.target.style.display='none';e.target.parentElement.style.background='#2f2f2f';}}/>
+            </div>
+            <p className="text-white/80 text-xs truncate font-inter">{movie.titulo}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ── NAVBAR ──
+const NAV_ITEMS = [{label:'Início',filter:'all'},{label:'Filmes',filter:'filme'},{label:'Séries',filter:'serie'},{label:'Animes',filter:'anime'},{label:'Minha Lista',filter:'mylist'}];
+
+function Navbar({ activeFilter, onFilterChange, searchQuery, onSearchChange }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const searchRef = useRef(null);
+  useEffect(() => { const h=()=>setScrolled(window.scrollY>50); window.addEventListener('scroll',h,{passive:true}); return()=>window.removeEventListener('scroll',h); }, []);
+  useEffect(() => { if (searchOpen && searchRef.current) searchRef.current.focus(); }, [searchOpen]);
+  return (
+    <>
+      <nav className="fixed top-0 left-0 right-0 z-50 px-4 md:px-12" style={{background:scrolled?'rgba(20,20,20,.95)':'linear-gradient(to bottom,rgba(0,0,0,.7),transparent)',backdropFilter:scrolled?'blur(8px)':'none',transition:'background .3s'}}>
+        <div className="flex items-center justify-between h-16 md:h-[68px]">
+          <div className="flex items-center gap-6 lg:gap-10">
+            <h1 className="font-bebas text-2xl md:text-3xl tracking-wider cursor-pointer select-none" onClick={()=>onFilterChange('all')}>
+              <span style={{color:'#E50914'}}>C</span><span className="text-white">ordially </span><span style={{color:'#E50914'}}>F</span><span className="text-white">lix</span>
+            </h1>
+            <div className="hidden md:flex items-center gap-5">
+              {NAV_ITEMS.map(item => (
+                <button key={item.filter} onClick={()=>onFilterChange(item.filter)} className={'text-sm font-inter transition-colors '+(activeFilter===item.filter?'text-white font-semibold':'text-white/70 hover:text-white/90')}>{item.label}</button>
+              ))}
+            </div>
+          </div>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center">
+              {searchOpen && <input ref={searchRef} type="text" placeholder="Títulos, descrições..." value={searchQuery} onChange={e=>onSearchChange(e.target.value)} className="bg-netflix-black border border-white/30 text-white text-sm px-3 py-1.5 rounded font-inter outline-none" style={{width:240}}/>}
+              <button onClick={()=>{setSearchOpen(!searchOpen);if(searchOpen)onSearchChange('');}} className="text-white/80 hover:text-white p-1 ml-1"><IcoSearch s={20}/></button>
+            </div>
+            <button onClick={()=>setMobileOpen(!mobileOpen)} className="md:hidden text-white p-1">{mobileOpen?<IcoX s={24}/>:<IcoMenu s={24}/>}</button>
+          </div>
+        </div>
+      </nav>
+      {mobileOpen && (
+        <>
+          <div className="fixed inset-0 bg-black/60 z-40" onClick={()=>setMobileOpen(false)}/>
+          <div className="fixed top-0 left-0 bottom-0 w-64 bg-netflix-black z-50 p-6">
+            <h2 className="font-bebas text-2xl mb-8"><span style={{color:'#E50914'}}>C</span><span className="text-white">ordially </span><span style={{color:'#E50914'}}>F</span><span className="text-white">lix</span></h2>
+            <div className="flex flex-col gap-4">
+              {NAV_ITEMS.map(item => <button key={item.filter} onClick={()=>{onFilterChange(item.filter);setMobileOpen(false);}} className={'text-left text-lg font-inter '+(activeFilter===item.filter?'text-white font-semibold':'text-white/60')}>{item.label}</button>)}
+            </div>
+          </div>
+        </>
+      )}
+    </>
+  );
+}
+
+// ── MAIN APP ──
+function App() {
+  const { data, loading } = useFlixData();
+  const { myList, toggleMyList, isInMyList } = useMyList();
+  const { history, addToHistory } = useHistory();
+  const { watchCounts, incrementWatch } = useWatchCount();
+  const [activeFilter, setActiveFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedMovie, setSelectedMovie] = useState(null);
+  const [playerMovie, setPlayerMovie] = useState(null);
+  const [toast, setToast] = useState({visible:false,message:''});
+
+  const showToast = useCallback((m) => setToast({visible:true,message:m}), []);
+  const dismissToast = useCallback(() => setToast({visible:false,message:''}), []);
+
+  const allMovies = useMemo(() => {
+    if (!data) return [];
+    const movies = [];
+    if (data.destaque) movies.push(data.destaque);
+    (data.categorias||[]).forEach(cat => (cat.filmes||[]).forEach(m => { if(!movies.find(x=>x.id===m.id)) movies.push(m); }));
+    return movies;
+  }, [data]);
+
+  const recentMovies = useMemo(() => [...allMovies].sort((a,b)=>(b.ano||0)-(a.ano||0)).slice(0,12), [allMovies]);
+  const historyMovies = useMemo(() => history.map(id=>allMovies.find(m=>String(m.id)===id)).filter(Boolean), [history,allMovies]);
+
+  const filteredCategories = useMemo(() => {
+    if (!data || !data.categorias) return [];
+    if (activeFilter==='mylist') { const ml=allMovies.filter(m=>myList.includes(m.id)); return ml.length>0?[{nome:'Minha Lista',filmes:ml}]:[]; }
+    const cats = activeFilter==='all' ? data.categorias : data.categorias.map(c=>({...c,filmes:(c.filmes||[]).filter(m=>m.tipo===activeFilter)})).filter(c=>c.filmes.length>0);
+    return cats.map(cat => {
+      if (cat.nome==='Em Alta Agora' && Object.keys(watchCounts).length>0)
+        return {...cat,filmes:[...cat.filmes].sort((a,b)=>(watchCounts[String(b.id)]||0)-(watchCounts[String(a.id)]||0))};
+      return cat;
+    });
+  }, [data,activeFilter,myList,allMovies,watchCounts]);
+
+  const searchResults = useMemo(() => {
+    if (!searchQuery.trim()) return null;
+    const q = searchQuery.toLowerCase();
+    return allMovies.filter(m=>(m.titulo&&m.titulo.toLowerCase().includes(q))||(m.descricao&&m.descricao.toLowerCase().includes(q)));
+  }, [searchQuery,allMovies]);
+
+  const handlePlay = useCallback((movie) => {
+    if (!movie.video) { showToast('Vídeo não disponível'); return; }
+    addToHistory(String(movie.id)); incrementWatch(movie.id); setSelectedMovie(null); setPlayerMovie(movie);
+  }, [showToast,addToHistory,incrementWatch]);
+  const handleMoreInfo = useCallback((movie) => { addToHistory(String(movie.id)); setSelectedMovie(movie); }, [addToHistory]);
+
+  if (loading) return <SkeletonLoader/>;
+
+  const showHero = activeFilter==='all' && !searchResults;
+  return (
+    <div className="min-h-screen bg-netflix-black">
+      <Navbar activeFilter={activeFilter} onFilterChange={setActiveFilter} searchQuery={searchQuery} onSearchChange={setSearchQuery}/>
+      {searchResults ? <SearchResults results={searchResults} onMovieClick={handleMoreInfo}/> : (
+        <>
+          {showHero && data && data.destaque && <HeroBanner movie={data.destaque} onPlay={handlePlay} onMoreInfo={handleMoreInfo}/>}
+          {activeFilter!=='all' && (
+            <div className="pt-24 px-[4%] mb-4">
+              <h2 className="text-white text-2xl md:text-3xl font-bold capitalize">
+                {activeFilter==='mylist'?'Minha Lista':activeFilter==='filme'?'Filmes':activeFilter==='serie'?'Séries':activeFilter==='anime'?'Animes':activeFilter}
+              </h2>
+            </div>
+          )}
+          <div className={showHero?'-mt-8':activeFilter!=='all'?'mt-4':'pt-24'}>
+            {activeFilter==='all' && historyMovies.length>0 && <CarouselRow title="Continue Assistindo" movies={historyMovies} onPlay={handlePlay} onMoreInfo={handleMoreInfo} isInMyList={isInMyList} onToggleMyList={toggleMyList}/>}
+            {activeFilter==='all' && myList.length>0 && <CarouselRow title="Minha Lista" movies={allMovies.filter(m=>myList.includes(m.id))} onPlay={handlePlay} onMoreInfo={handleMoreInfo} isInMyList={isInMyList} onToggleMyList={toggleMyList}/>}
+            {filteredCategories.map((cat,i) => <CarouselRow key={cat.nome+i} title={cat.nome} movies={cat.filmes} onPlay={handlePlay} onMoreInfo={handleMoreInfo} isInMyList={isInMyList} onToggleMyList={toggleMyList}/>)}
+            {activeFilter==='all' && recentMovies.length>0 && <CarouselRow title="Adicionados Recentemente" movies={recentMovies} onPlay={handlePlay} onMoreInfo={handleMoreInfo} isInMyList={isInMyList} onToggleMyList={toggleMyList}/>}
+          </div>
+          {activeFilter==='mylist' && filteredCategories.length===0 && (
+            <div className="flex items-center justify-center min-h-[50vh]">
+              <p className="text-white/40 text-lg">Sua lista está vazia. Adicione filmes e séries clicando no botão +</p>
+            </div>
+          )}
+        </>
+      )}
+      <footer className="px-[4%] py-10 mt-8 text-center">
+        <p className="text-white/30 text-xs">© 2026 Cordially Flix. Todos os direitos reservados.</p>
+      </footer>
+      <MovieModal movie={selectedMovie} isOpen={!!selectedMovie} onClose={()=>setSelectedMovie(null)} onPlay={handlePlay} isInMyList={selectedMovie?isInMyList(selectedMovie.id):false} onToggleMyList={toggleMyList}/>
+      {playerMovie && <VideoPlayer movie={playerMovie} onClose={()=>setPlayerMovie(null)}/>}
+      <Toast message={toast.message} isVisible={toast.visible} onDismiss={dismissToast}/>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+
+</script>
+</body>
+</html>
